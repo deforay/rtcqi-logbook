@@ -162,49 +162,9 @@
 							</form>
                     </div>
                 </div></div></div>
-                        <div class="card-content collapse show">
-                            <div class="card-body card-dashboard">
-                                <p class="card-text"></p>
-                                <div class="table-responsive">
-                                    <table class="table table-striped table-bordered zero-configuration" id="trendReportFilter">
-                                        <thead>
-                                            <tr>
-                                                <th>Facility</th>
-                                                <th>Site</th>
-                                                <th>Algo</th>
-                                                <th>Testing Month</th>
-                                                <th>Total Tests</th>
-                                                <th colspan="3" style="center">Test 1</th>
-                                                <th colspan="3" style="center">Test 2</th>
-                                                <th>% Pos</th>
-                                                <th>Positive Agr</th>
-                                                <th>OverAll Agr</th>
-                                            </tr>
-                                            <tr>
-                                            <th></th>
-                                            <th></th>
-                                            <th></th>
-                                            <th></th>
-                                            <th></th>
-                                            <th>R</th>
-                                            <th>NR</th>
-                                            <th>INV</th>
-                                            <th>R</th>
-                                            <th>NR</th>
-                                            <th>INV</th>
-                                            <th></th>
-                                            <th></th>
-                                            <th></th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-
-                                        </tbody>
-                                        </table>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                <div class="table-responsive p-t-10">
+                    <div id="trendList"></div>
+                    </div>       
                     </div>
                 </div>
             </div>
@@ -212,28 +172,26 @@
     </div>
 </div>
   <script>
-//   $(document).ready(function() {
-//         $.blockUI();
-//         getTrendMonthlyReport();
-//         $.unblockUI();
-//     });
+  $(document).ready(function() {
+validateNow();
+    });
   duplicateName = true;
     function validateNow() {
-            flag = deforayValidator.init({
-                formId: 'trendReportFilter'
-            });
+            // flag = deforayValidator.init({
+            //     formId: 'trendReportFilter'
+            // });
             
-            if (flag == true) {
-                if (duplicateName) {
-                    document.getElementById('trendReportFilter').submit();
-                }
-            }
-            else{
-                // Swal.fire('Any fool can use a computer');
-                $('#show_alert').html(flag).delay(3000).fadeOut();
-                $('#show_alert').css("display","block");
-                $(".infocus").focus();
-            }
+            // if (flag == true) {
+            //     if (duplicateName) {
+            //         document.getElementById('trendReportFilter').submit();
+            //     }
+            // }
+            // else{
+            //     // Swal.fire('Any fool can use a computer');
+            //     $('#show_alert').html(flag).delay(3000).fadeOut();
+            //     $('#show_alert').css("display","block");
+            //     $(".infocus").focus();
+            // }
       startDate = $('#startDate').val();
       endDate = $('#endDate').val();
       $.ajaxSetup({
@@ -241,17 +199,9 @@
               'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
           }
       });
-      $('#trendReportFilter').DataTable({
-            processing: true,
-            destroy : true,
-            serverSide: true,
-            scrollX: true,
-            autoWidth:false,
-            scrollY: "400px",
-            scrollCollapse: true,
-            ajax: {
-                url:'{{ url("getTrendMonthlyReport") }}',
-                type: 'POST',
+      $.ajax({
+                url: "{{ url('/getTrendMonthlyReport') }}",
+                method: 'post',
                 data: {
                     startDate:startDate,
                     endDate:endDate,
@@ -260,24 +210,10 @@
                     testSiteId: $("#testSiteId").val(),
                     reportFrequency: $("#reportFrequency").val(),
                 },
-            },
-            // columns: [
-                    
-            //         { data: 'invoice_no', name: 'invoice_no' },
-            //         { data: 'invoice_date', name: 'invoice_date' },
-            //         { data: 'keyperson_name', name: 'keyperson_name',className:'firstcaps' },
-            //         { data: 'customer_name', name: 'customer_name',className:'firstcaps' },
-            //         { data: 'indent_no', name: 'indent_no' },
-            //         { data: 'invoice_status', name: 'invoice_status', className:'firstcaps' },
-            //         { data: 'state_name', name: 'state_name' },
-            //         { data: 'location_name', name: 'location_name',className:'firstcaps' },
-            //         { data: 'sector_name', name: 'sector_name',className:'firstcaps' },
-            //         { data: 'grade_name', name: 'grade_name',className:'firstcaps' },
-            //         { data: 'grade_quality', name: 'grade_quality' },
-            //         { data: 'qty', name: 'qty' },
-            //     ],
-            // order: [[0, 'desc']]
-        });
+                success: function(result){
+                   $("#trendList").html(result);
+                }
+            });
 	}
 
   function clearStatus() {
