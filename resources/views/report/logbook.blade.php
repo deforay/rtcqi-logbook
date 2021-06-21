@@ -20,7 +20,7 @@
                     <ol class="breadcrumb">
                         <li class="breadcrumb-item active">Manage
                         </li>
-                        <li class="breadcrumb-item"><a href="/logbook/">Logbook Report</a>
+                        <li class="breadcrumb-item"><a href="/report/logbook/">Logbook Report</a>
                         </li>
                     </ol>
                 </div>
