@@ -23,7 +23,7 @@ class InvalidResultExport implements FromView, ShouldAutoSize
         $globalValue = $GlobalConfigService->getGlobalConfigValue('no_of_test');
         $monthlyReportService = new MonthlyReportService();
         $data = $monthlyReportService->getInvalidResultReport($this->requestdata);
-        return view('exports.logbookexport', array('report'=>$data,'globalValue'=>$globalValue
+        return view('exports.invalidresultexport', array('report'=>$data,'globalValue'=>$globalValue
         ));
     }
 }
