@@ -9,7 +9,7 @@ use Illuminate\Support\Facades\Session;
 
 class AuditTrailTable extends Model
 {
-    protected $table = 'track';
+    protected $table = 'audit_monthly_report';
 
     // Fetch All Audit Trail List
     public function fetchAllAudit($params)

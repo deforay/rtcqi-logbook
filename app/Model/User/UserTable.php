@@ -5,6 +5,7 @@ namespace App\Model\User;
 use Illuminate\Database\Eloquent\Model;
 use DB;
 use App\Service\CommonService;
+use App\Service\UserService;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Session;
 use Mail;
@@ -163,6 +164,7 @@ class UserTable extends Model
         $userId = null;
         $data = $params->all();
         $commonservice = new CommonService();
+        $userservice = new UserService();
         $result = json_decode(DB::table('users')
             ->join('roles', 'roles.role_id', '=', 'users.role_id')
             ->join('users_testsite_map', 'users_testsite_map.user_id', '=', 'users.user_id')
@@ -197,14 +199,17 @@ class UserTable extends Model
                     session(['role' => $config[$result[0]['role_id']]]);
                     session(['login' => true]);
                     $commonservice->eventLog('login', $result[0]['first_name'] . ' logged in', 'user',$userId);
+                    $userservice->loggedInHistory($data,'success');
                 } else {
                     return 2;
                 }
                 return 1;
             } else {
+                $userservice->loggedInHistory($data,'failed');
                 return 0;
             }
         } else {
+            $userservice->loggedInHistory($data,'failed');
             return 0;
         }
     }
